@@ -1,0 +1,36 @@
+@model GestionArticles.Models.Category
+
+@{
+    ViewData["Title"] = "Nouvelle catégorie";
+}
+
+<div class="container mt-4" style="max-width:600px">
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">➕ Nouvelle catégorie</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryName" class="form-label fw-semibold">Nom de la catégorie</label>
+                    <input asp-for="CategoryName" class="form-control" placeholder="Ex : Alimentaire" autofocus />
+                    <span asp-validation-for="CategoryName" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">← Retour à la liste</a>
+                    <button type="submit" class="btn btn-success">✔ Créer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
